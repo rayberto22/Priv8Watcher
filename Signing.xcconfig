@@ -1,0 +1,9 @@
+// Code signing for your own iPhone. Set these two in Local.xcconfig next to this file (it's not in git):
+//
+//   WATCHER_TEAM = ABCDE12345            // Xcode → Settings → Accounts → your team's ID
+//   WATCHER_BUNDLE_PREFIX = com.yourname  // anything unique to you
+//
+// Without Local.xcconfig the build uses the placeholders below and Xcode asks you to pick a team.
+WATCHER_TEAM =
+WATCHER_BUNDLE_PREFIX = com.example
+#include? "Local.xcconfig"

@@ -1,0 +1,94 @@
+  0.11  SPI mode:DIO, clock div:1
+  0.11  load:0x408556c0,len:0x112c
+  0.11  load:0x4084bba0,len:0xc60
+  0.11  load:0x4084e5a0,len:0x30fc
+  0.11  entry 0x4084bba0
+  1.35  E (1336) psram_mspi: Failed to allocate dummy cacheline for PSRAM memory barrier!
+  1.76  v0.19.0  boot: usb reset
+  1.76  free heap at start: 195928
+  2.99  wifi address C6:C5:63:28:7F:53 (ESP_OK)
+  3.20  advertising as Priv8Dongle-1314
+  3.20  free heap after BLE: 64836
+  3.20  log: session 194, 0 networks kept, room for 48000
+  3.30  {"r":"hello","v":1,"fw":"0.19.0","chip":"esp32c5","board":"t-dongle-c5","name":"Priv8Dongle-1314","caps":["wifi.scan","signal.sample","wifi.stop","wifi.band","wifi.channels","wifi.progress","status","identify","noise.scan","pace","log","log.saved","clock","log.check","found","found.rows","listen","ble","wifi.roam","temp","wifi.bands","button","pair"]}
+  3.30  {"r":"status","up":1,"heap":62624,"minheap":57256,"flush":8,"pace":0,"act":0,"log":0,"roam":0,"usb":1,"ble":0,"bles":0,"bled":0,"blelow":0,"txr":0,"txd":0,"cmdd":0,"stack":4648,"lost":0,"session":194,"store":"0/864 sectors, next 60/60, written 0, errors 0, damaged 0","tc":444,"heat":0,"bands":0,"mac":"C6:C5:63:28:7F:53","block":45044,"psram":4469512,"led":1,"rgb":"000000","flip":0}
+  3.30  {"r":"wifi.ch","ch":1,"i":1,"of":38}
+  3.61  {"r":"wifi.net","s":"Network B","b":"D0:21:F9:0F:00:1C","ch":1,"rssi":-50,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  3.61  {"r":"wifi.net","s":"Network A","b":"D2:21:F9:0C:2E:BB","ch":1,"rssi":-51,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  3.61  {"r":"wifi.net","s":"Network C","b":"D2:21:F9:7C:E6:03","ch":1,"rssi":-55,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  3.61  {"r":"wifi.net","s":"Network D","b":"D2:21:F9:DE:30:C3","ch":1,"rssi":-55,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  3.61  {"r":"wifi.net","s":"","b":"D2:21:F9:06:0A:AF","ch":1,"rssi":-55,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  3.61  {"r":"wifi.net","s":"TP-LINK_0000","b":"98:DE:D0:0F:00:14","ch":1,"rssi":-87,"sec":"wpa/wpa2","bw":20,"phy":"n","sc":0,"wps":1}
+  3.61  {"r":"wifi.net","s":"CenturyLink0000","b":"60:31:97:0F:00:09","ch":1,"rssi":-94,"sec":"wpa/wpa2","bw":20,"phy":"n","sc":0,"wps":1}
+  3.71  {"r":"wifi.ch","ch":2,"i":2,"of":38}
+  4.03  {"r":"wifi.ch","ch":3,"i":3,"of":38}
+  4.45  {"r":"wifi.ch","ch":4,"i":4,"of":38}
+  4.76  {"r":"wifi.net","s":"Network E","b":"84:D8:1B:0F:00:13","ch":4,"rssi":-91,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US","wps":1}
+  4.76  {"r":"wifi.ch","ch":5,"i":5,"of":38}
+  5.17  {"r":"wifi.ch","ch":6,"i":6,"of":38}
+  5.49  {"r":"wifi.net","s":"Network B","b":"28:70:4E:0F:00:01","ch":6,"rssi":-84,"sec":"wpa2","bw":20,"phy":"ax","sc":0,"cc":"US"}
+  5.49  {"r":"wifi.net","s":"Network C","b":"32:70:4E:C4:A0:11","ch":6,"rssi":-84,"sec":"wpa2","bw":20,"phy":"ax","sc":0,"cc":"US"}
+  5.49  {"r":"wifi.net","s":"Network D","b":"36:70:4E:91:2B:F1","ch":6,"rssi":-85,"sec":"wpa2","bw":20,"phy":"ax","sc":0,"cc":"US"}
+  5.49  {"r":"wifi.net","s":"Network A","b":"2E:70:4E:50:03:B9","ch":6,"rssi":-86,"sec":"wpa2","bw":20,"phy":"ax","sc":0,"cc":"US"}
+  5.49  {"r":"wifi.net","s":"","b":"3A:70:4E:76:85:3E","ch":6,"rssi":-86,"sec":"wpa2","bw":20,"phy":"ax","sc":0,"cc":"US"}
+  5.59  {"r":"wifi.ch","ch":7,"i":7,"of":38}
+  5.90  {"r":"wifi.ch","ch":8,"i":8,"of":38}
+  6.31  {"r":"wifi.ch","ch":9,"i":9,"of":38}
+  6.62  {"r":"wifi.ch","ch":10,"i":10,"of":38}
+  7.03  {"r":"wifi.ch","ch":11,"i":11,"of":38}
+  7.35  {"r":"wifi.net","s":"Network C","b":"FE:92:BF:05:C0:E8","ch":11,"rssi":-44,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network B","b":"F4:92:BF:0F:00:22","ch":11,"rssi":-44,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network A","b":"FA:92:BF:AB:D7:F9","ch":11,"rssi":-44,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network D","b":"02:92:BF:C8:6A:64","ch":11,"rssi":-47,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"","b":"06:92:BF:29:24:AD","ch":11,"rssi":-47,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network A","b":"B2:8B:A9:EC:AE:BE","ch":11,"rssi":-88,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"","b":"BE:8B:A9:40:0A:FA","ch":11,"rssi":-89,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network B","b":"AC:8B:A9:0F:00:16","ch":11,"rssi":-90,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network C","b":"B6:8B:A9:61:CA:86","ch":11,"rssi":-90,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.35  {"r":"wifi.net","s":"Network D","b":"BA:8B:A9:F2:AE:85","ch":11,"rssi":-90,"sec":"wpa2","bw":20,"phy":"n","sc":0,"cc":"US"}
+  7.45  {"r":"wifi.ch","ch":12,"i":12,"of":38}
+  8.18  {"r":"wifi.ch","ch":13,"i":13,"of":38}
+  9.01  {"r":"wifi.ch","ch":36,"i":14,"of":38}
+  9.43  {"r":"wifi.ch","ch":40,"i":15,"of":38}
+  9.75  {"r":"wifi.ch","ch":44,"i":16,"of":38}
+ 10.06  {"r":"wifi.net","s":"Network C","b":"FE:92:BF:E9:A6:31","ch":44,"rssi":-54,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":42,"cc":"US"}
+ 10.06  {"r":"wifi.net","s":"","b":"02:92:BF:A9:F3:D3","ch":44,"rssi":-54,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":42,"cc":"US"}
+ 10.06  {"r":"wifi.net","s":"Network B","b":"F4:92:BF:0F:00:23","ch":44,"rssi":-55,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":42,"cc":"US"}
+ 10.06  {"r":"wifi.net","s":"Network A","b":"FA:92:BF:60:BE:EB","ch":44,"rssi":-55,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":42,"cc":"US"}
+ 10.17  {"r":"wifi.ch","ch":48,"i":17,"of":38}
+ 10.48  {"r":"wifi.ch","ch":52,"i":18,"of":38}
+ 11.30  {"r":"wifi.ch","ch":56,"i":19,"of":38}
+ 12.14  {"r":"wifi.ch","ch":60,"i":20,"of":38}
+ 12.86  {"r":"wifi.ch","ch":64,"i":21,"of":38}
+ 13.68  {"r":"wifi.ch","ch":100,"i":22,"of":38}
+ 14.41  {"r":"wifi.ch","ch":104,"i":23,"of":38}
+ 15.24  {"r":"wifi.ch","ch":108,"i":24,"of":38}
+ 15.98  {"r":"wifi.ch","ch":112,"i":25,"of":38}
+ 16.81  {"r":"wifi.ch","ch":116,"i":26,"of":38}
+ 17.54  {"r":"wifi.ch","ch":120,"i":27,"of":38}
+ 18.37  {"r":"wifi.ch","ch":124,"i":28,"of":38}
+ 19.10  {"r":"wifi.ch","ch":128,"i":29,"of":38}
+ 19.83  {"r":"wifi.ch","ch":132,"i":30,"of":38}
+ 20.66  {"r":"wifi.ch","ch":136,"i":31,"of":38}
+ 21.37  {"r":"wifi.ch","ch":140,"i":32,"of":38}
+ 22.21  {"r":"wifi.ch","ch":144,"i":33,"of":38}
+ 23.04  {"r":"wifi.ch","ch":149,"i":34,"of":38}
+ 23.76  {"r":"wifi.net","s":"","b":"D2:21:F9:9D:DB:F3","ch":149,"rssi":-54,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"","b":"D2:21:F9:9F:DD:C4","ch":149,"rssi":-54,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"Network C","b":"D2:21:F9:59:D2:82","ch":149,"rssi":-55,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"Network A","b":"D2:21:F9:09:EF:52","ch":149,"rssi":-55,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"Network B","b":"D0:21:F9:0F:00:1D","ch":149,"rssi":-55,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"Network A","b":"2E:70:4E:DA:7D:E7","ch":149,"rssi":-86,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"Network C","b":"32:70:4E:8B:E6:3F","ch":149,"rssi":-86,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.76  {"r":"wifi.net","s":"","b":"3A:70:4E:11:06:DC","ch":149,"rssi":-86,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.net","s":"Network B","b":"28:70:4E:0F:00:02","ch":149,"rssi":-86,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.net","s":"","b":"36:70:4E:1A:BE:EF","ch":149,"rssi":-86,"sec":"wpa2","bw":80,"phy":"ax","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.net","s":"Network B","b":"AC:8B:A9:0F:00:17","ch":149,"rssi":-88,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.net","s":"Network A","b":"B2:8B:A9:A4:7A:A5","ch":149,"rssi":-89,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.net","s":"Network C","b":"B6:8B:A9:8D:7C:03","ch":149,"rssi":-89,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.net","s":"","b":"BA:8B:A9:12:D5:85","ch":149,"rssi":-89,"sec":"wpa2","bw":80,"phy":"ac","sc":1,"cf":155,"cc":"US"}
+ 23.77  {"r":"wifi.ch","ch":153,"i":35,"of":38}
+ 24.59  {"r":"wifi.ch","ch":157,"i":36,"of":38}
+ 25.42  {"r":"wifi.ch","ch":161,"i":37,"of":38}
+ 26.15  {"r":"wifi.ch","ch":165,"i":38,"of":38}
+ 26.98  {"r":"wifi.done","n":41}

@@ -1,0 +1,616 @@
+{
+ "version": 1,
+ "updated": "2026-12-09 (car-number fleet routers)",
+ "source": "docs/research/01-signatures.md",
+ "signatures": [
+  {
+   "id": "axon-signal-vehicle",
+   "name": "Axon Signal Vehicle unit",
+   "category": "vehicle",
+   "tier": 4,
+   "alertAlone": true,
+   "why": "Company 0x034D with an X87 serial: a unit mounted in a patrol car",
+   "match": {
+    "on": "ble",
+    "companyID": 845,
+    "mfgASCII": "^.X87[A-Z0-9]{6}(?![A-Z0-9])"
+   },
+   "exclude": {
+    "nameRegex": "^ID[A-Z]?\\d{2,4}[A-Z]?$",
+    "serviceUUID": [
+     "0AF0"
+    ],
+    "mfgStartsWithAddress": true,
+    "mfgASCII": "X87002FP4"
+   }
+  },
+  {
+   "id": "axon-fleet-power",
+   "name": "Axon Fleet power unit",
+   "category": "vehicle",
+   "tier": 4,
+   "alertAlone": true,
+   "why": "Company 0x034D with an X85 serial: Fleet in-car video",
+   "match": {
+    "on": "ble",
+    "companyID": 845,
+    "mfgASCII": "^.X85[A-Z0-9]{6}(?![A-Z0-9])"
+   },
+   "exclude": {
+    "nameRegex": "^ID[A-Z]?\\d{2,4}[A-Z]?$",
+    "serviceUUID": [
+     "0AF0"
+    ],
+    "mfgStartsWithAddress": true
+   }
+  },
+  {
+   "id": "axon-fleet-hub-5ghz",
+   "name": "Axon Fleet hub WiFi (5 GHz)",
+   "category": "vehicle",
+   "tier": 4,
+   "alertAlone": true,
+   "why": "Axon access point on 5 GHz: the Fleet 3 in-car hub",
+   "match": {
+    "on": "wifi",
+    "macPrefix": [
+     "0025DF"
+    ],
+    "band": "5"
+   }
+  },
+  {
+   "id": "axon-bwc-tag",
+   "name": "Axon body camera (police or security)",
+   "category": "bodyCam",
+   "tier": 4,
+   "alertAlone": true,
+   "why": "BWCDEVICE service-data tag: Axon body camera, survives address rotation",
+   "match": {
+    "on": "ble",
+    "rawASCII": [
+     "BWCDEVICE",
+     "ECIVEDCWB"
+    ]
+   }
+  },
+  {
+   "id": "axon-metropolis-tag",
+   "name": "Axon device (METROPOLIS tag)",
+   "category": "vehicle",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "METROPOLISDEVICE tag, seen twice in the field, probably in-car",
+   "match": {
+    "on": "ble",
+    "rawASCII": [
+     "METROPOLISDEVICE",
+     "ECIVEDSILOPORTEM"
+    ]
+   }
+  },
+  {
+   "id": "axon-fe6b-serial",
+   "name": "Axon body camera serial",
+   "category": "bodyCam",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "TASER service data 0xFE6B carrying a D01A body-camera serial",
+   "match": {
+    "on": "ble",
+    "serviceDataASCII": {
+     "FE6B": "D01A[A-Z0-9]{4,}"
+    }
+   }
+  },
+  {
+   "id": "axon-signal-trigger",
+   "name": "Axon Signal trigger",
+   "category": "vehicle",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "TASER service data 0xFE6C carrying a serial: Signal sidearm or vehicle trigger",
+   "match": {
+    "on": "ble",
+    "serviceDataASCII": {
+     "FE6C": "[A-Z0-9]{6,}"
+    }
+   },
+   "exclude": {
+    "rawASCII": [
+     "X87002FP4"
+    ]
+   }
+  },
+  {
+   "id": "axon-company-id",
+   "name": "Axon / TASER Bluetooth",
+   "category": "axon",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Company ID 0x034D (TASER International) with no serial; some smartwatches misuse it",
+   "match": {
+    "on": "ble",
+    "companyID": 845
+   },
+   "exclude": {
+    "nameRegex": "^ID[A-Z]?\\d{2,4}[A-Z]?$",
+    "serviceUUID": [
+     "0AF0"
+    ],
+    "mfgStartsWithAddress": true
+   }
+  },
+  {
+   "id": "axon-oui",
+   "name": "Axon hardware address",
+   "category": "axon",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "00:25:DF is registered to Axon Enterprise (also docks and station gear)",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "0025DF"
+    ]
+   }
+  },
+  {
+   "id": "axon-uuid-fc81",
+   "name": "Axon service UUID",
+   "category": "axon",
+   "tier": 2,
+   "alertAlone": true,
+   "why": "0xFC81 is registered to Axon Enterprise",
+   "match": {
+    "on": "ble",
+    "serviceUUID": [
+     "FC81"
+    ]
+   }
+  },
+  {
+   "id": "axon-oui-private",
+   "name": "Possible Axon (D8:1F:65)",
+   "category": "axon",
+   "tier": 2,
+   "alertAlone": false,
+   "why": "Private IEEE block attributed to Axon from field captures only",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "D81F65"
+    ]
+   }
+  },
+  {
+   "id": "axon-ssid",
+   "name": "Axon camera hotspot",
+   "category": "bodyCam",
+   "tier": 2,
+   "alertAlone": true,
+   "why": "SSID AB2-/AB3-/AB4-/AXON- (unverified)",
+   "match": {
+    "on": "wifi",
+    "ssidRegex": "^(AB[234]-|AXON-)"
+   }
+  },
+  {
+   "id": "watchguard-oui",
+   "name": "WatchGuard in-car / body video",
+   "category": "policeVideo",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "00:1D:96 WatchGuard Video (Motorola Solutions)",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "001D96"
+    ]
+   }
+  },
+  {
+   "id": "digital-ally-oui",
+   "name": "Digital Ally video",
+   "category": "policeVideo",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "00:23:BD Digital Ally",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "0023BD"
+    ]
+   }
+  },
+  {
+   "id": "bodyworn-oui",
+   "name": "Utility BodyWorn",
+   "category": "policeVideo",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "Utility Inc. (BodyWorn) registered prefixes",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "0009BC",
+     "0016ED"
+    ]
+   }
+  },
+  {
+   "id": "bodyworn-remote",
+   "name": "BodyWorn remote",
+   "category": "bodyCam",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "BLE name BodyWorn Remote",
+   "match": {
+    "on": "ble",
+    "nameRegex": "^BodyWorn Remote"
+   }
+  },
+  {
+   "id": "police-video-legacy",
+   "name": "Police video maker",
+   "category": "policeVideo",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "Vievu, L-3 Mobile-Vision, Kustom Signals, ICOP, International Police Technologies",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "FC019E",
+     "3873EA0",
+     "0050C26DC",
+     "0050C2A4B",
+     "58E876C",
+     "001BBE",
+     "001C3F"
+    ]
+   }
+  },
+  {
+   "id": "radar-maker",
+   "name": "Traffic radar maker",
+   "category": "policeVideo",
+   "tier": 2,
+   "alertAlone": false,
+   "why": "Applied Concepts (Stalker), Decatur: also sell sports radar",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "1C8259D",
+     "6C1811"
+    ]
+   }
+  },
+  {
+   "id": "cradlepoint",
+   "name": "Cradlepoint router",
+   "category": "router",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Common in patrol cars, also buses, ambulances, utility trucks",
+   "match": {
+    "on": "wifi",
+    "macPrefix": [
+     "003044",
+     "00E01C"
+    ]
+   }
+  },
+  {
+   "id": "cradlepoint-ssid",
+   "name": "Cradlepoint default network",
+   "category": "router",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Default Cradlepoint SSID pattern",
+   "match": {
+    "on": "wifi",
+    "ssidRegex": "^(IBR|MBR|AER|COR|R|E)\\d{3,4}[A-Z]?-[0-9A-Fa-f]{3}$"
+   }
+  },
+  {
+   "id": "fleet-5g-ssid",
+   "name": "In-car network name",
+   "category": "router",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Axon's Fleet 3 example names like Axon12-5g or 8554-5g (agency-chosen)",
+   "match": {
+    "on": "wifi",
+    "ssidRegex": "(?i)^(axon\\d+|\\d{3,5})-5g$",
+    "band": "5"
+   }
+  },
+  {
+   "id": "sierra-airlink",
+   "name": "Sierra Wireless AirLink router",
+   "category": "router",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Fleet routers: police, ambulances, transit",
+   "match": {
+    "on": "wifi",
+    "macPrefix": [
+     "00A0D5",
+     "28A331",
+     "50139D",
+     "64CE6E",
+     "84DB2F",
+     "CC934A",
+     "00143E"
+    ]
+   }
+  },
+  {
+   "id": "in-motion",
+   "name": "In Motion Technology router",
+   "category": "router",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Public-safety vehicle router maker",
+   "match": {
+    "on": "wifi",
+    "macPrefix": [
+     "0024E6"
+    ]
+   }
+  },
+  {
+   "id": "fleet-router-agency-ssid",
+   "name": "Fleet router named for a police agency",
+   "category": "vehicle",
+   "tier": 4,
+   "alertAlone": true,
+   "why": "A Cradlepoint, Sierra or In Motion router whose network is named like a police unit (U110-TCSO, DPD-Unit, CHP...). Highway 99, 2026-12-07: a Sheriff's car passed with only this showing",
+   "match": {
+    "on": "wifi",
+    "macPrefix": [
+     "003044",
+     "00E01C",
+     "00A0D5",
+     "28A331",
+     "50139D",
+     "64CE6E",
+     "84DB2F",
+     "CC934A",
+     "00143E",
+     "0024E6"
+    ],
+    "ssidRegex": "(^|[^A-Za-z])(?!ISO([^A-Za-z]|$))([A-Z]{0,3}(SO|PD)|CHP)([^A-Za-z]|$)|(?i:sheriff|police|patrol|deputy)"
+   }
+  },
+  {
+   "id": "fleet-router-vehicle-number-5g",
+   "name": "Fleet router named with a car number",
+   "category": "vehicle",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "A Cradlepoint, Sierra or In Motion router on 5 GHz named like Axon's Fleet setup guide tells agencies to (8554-5g, Axon12-5g: the car's number). That guide also turns 2.4 GHz off, so this may be all a patrol car shows",
+   "match": {
+    "on": "wifi",
+    "macPrefix": [
+     "003044",
+     "00E01C",
+     "00A0D5",
+     "28A331",
+     "50139D",
+     "64CE6E",
+     "84DB2F",
+     "CC934A",
+     "00143E",
+     "0024E6"
+    ],
+    "ssidRegex": "(?i)^(axon\\d+|\\d{3,5})-5g$",
+    "band": "5"
+   }
+  },
+  {
+   "id": "motorola-solutions",
+   "name": "Motorola Solutions radio gear",
+   "category": "radio",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "Mostly building radios and door readers; context only",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "00047D",
+     "001885",
+     "001F92",
+     "4CCC34",
+     "10746F",
+     "9C862B",
+     "B8E28C"
+    ]
+   }
+  },
+  {
+   "id": "flock-ssid",
+   "name": "Flock camera hotspot",
+   "category": "camera",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "Flock-XXXXXX setup network (Flock reportedly turned these off late 2025)",
+   "match": {
+    "on": "wifi",
+    "ssidRegex": "^(Flock-[0-9A-Fa-f]{6}|Flock Camera.*)$"
+   }
+  },
+  {
+   "id": "flock-oui",
+   "name": "Flock Safety device",
+   "category": "camera",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "B4:1E:52 is registered to Flock Safety",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "B41E52"
+    ]
+   }
+  },
+  {
+   "id": "flock-ble-name",
+   "name": "Flock camera battery",
+   "category": "camera",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "BLE names Penguin-##########, FS Ext Battery, FS-xxxx",
+   "match": {
+    "on": "ble",
+    "nameRegex": "(?i)^(penguin-\\d{10}|fs ext battery)$"
+   }
+  },
+  {
+   "id": "flock-ble-uuid",
+   "name": "Flock accessory",
+   "category": "camera",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "Flock accessory service UUIDs",
+   "match": {
+    "on": "ble",
+    "serviceUUID": [
+     "E8CCBB38-9532-46A8-9FE5-1814DF172E6F",
+     "20C944C1-ADD2-42D7-A638-967EE9A26FF6"
+    ]
+   }
+  },
+  {
+   "id": "raven-sensor",
+   "name": "Raven gunshot sensor",
+   "category": "camera",
+   "tier": 2,
+   "alertAlone": true,
+   "why": "Two or more of service UUIDs 0x3100-0x3500 (not confirmed on hardware by every project)",
+   "match": {
+    "on": "ble",
+    "serviceUUID": [
+     "3100",
+     "3200",
+     "3300",
+     "3400",
+     "3500"
+    ],
+    "minServiceMatches": 2
+   }
+  },
+  {
+   "id": "shotspotter-fusus",
+   "name": "ShotSpotter / Fusus hub",
+   "category": "camera",
+   "tier": 2,
+   "alertAlone": true,
+   "why": "ShotSpotter D4:11:D6; Fusus camera hubs",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "D411D6",
+     "7C83344",
+     "84B3865"
+    ]
+   }
+  },
+  {
+   "id": "alpr-other",
+   "name": "Plate reader maker",
+   "category": "camera",
+   "tier": 2,
+   "alertAlone": true,
+   "why": "Genetec, ELSAG, Neology, Redflex, Perceptics",
+   "match": {
+    "on": "any",
+    "macPrefix": [
+     "0050C2BE7",
+     "00BF15",
+     "0CBF15",
+     "70B3D51C5",
+     "00173D",
+     "00307E",
+     "70B3D588A"
+    ]
+   }
+  },
+  {
+   "id": "axon-serial-mfg",
+   "name": "Axon device serial",
+   "category": "axon",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "Company 0x034D carrying a 9-character Axon serial",
+   "match": {
+    "on": "ble",
+    "companyID": 845,
+    "mfgASCII": "^.[A-Z0-9]{9}(?![A-Z0-9])"
+   },
+   "exclude": {
+    "nameRegex": "^ID[A-Z]?\\d{2,4}[A-Z]?$",
+    "serviceUUID": [
+     "0AF0"
+    ],
+    "mfgStartsWithAddress": true,
+    "mfgASCII": "X87002FP4"
+   }
+  },
+  {
+   "id": "axon-bwc-uuid",
+   "name": "Axon body camera (police or security)",
+   "category": "bodyCam",
+   "tier": 4,
+   "alertAlone": true,
+   "why": "Service data UUID 41584A41-…-444556494345 (AXJANUSBWCDEVICE)",
+   "match": {
+    "on": "ble",
+    "serviceDataUUID": [
+     "41584A41-4E55-5342-5743-444556494345"
+    ]
+   }
+  },
+  {
+   "id": "axon-fe6b-bare",
+   "name": "TASER service UUID (no serial)",
+   "category": "axon",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "0xFE6B without a serial: any app could send it",
+   "match": {
+    "on": "ble",
+    "serviceDataUUID": [
+     "FE6B"
+    ]
+   }
+  },
+  {
+   "id": "axon-fe6c-bare",
+   "name": "TASER Signal UUID (no serial)",
+   "category": "axon",
+   "tier": 1,
+   "alertAlone": false,
+   "why": "0xFE6C without a serial: any app could send it",
+   "match": {
+    "on": "ble",
+    "serviceDataUUID": [
+     "FE6C"
+    ]
+   }
+  },
+  {
+   "id": "flock-fs-name",
+   "name": "Flock accessory (FS- name)",
+   "category": "camera",
+   "tier": 3,
+   "alertAlone": true,
+   "why": "BLE name FS-xxxx together with company 0x09C8 (XUNTONG)",
+   "match": {
+    "on": "ble",
+    "nameRegex": "^FS-[0-9A-Fa-f]{4,12}$",
+    "companyID": 2504
+   }
+  }
+ ]
+}

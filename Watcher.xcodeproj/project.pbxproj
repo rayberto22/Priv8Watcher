@@ -1,0 +1,487 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		30877432D1026706D7E805DA /* WatcherCore in Frameworks */ = {isa = PBXBuildFile; productRef = 846A32C3BB81E3C29B621792 /* WatcherCore */; };
+		5D2CCE8038A39D5E0853964B /* WatcherWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 50AF03B971722F244F58D669 /* WatcherWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CBEE3772A077021721A278F6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4F7FD633DBDDE131CA3766E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D58E72E310275DFF6C15C0C8;
+			remoteInfo = WatcherWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E9DF469611A11F5125227C37 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5D2CCE8038A39D5E0853964B /* WatcherWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		12DA86A78C49EA20E32684B2 /* Watcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Watcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		50AF03B971722F244F58D669 /* WatcherWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WatcherWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F60718293A4B5C /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		673BD4755D05AD7853C1F76E /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7B95E909348334896A68F812 /* Watcher */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Watcher;
+			sourceTree = "<group>";
+		};
+		B97706CA828BCA0385813DBA /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		D810A485ED03241B4D419B1B /* WatcherWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WatcherWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C59C0996DAEEE6F529A27976 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D3C681D06BD2AA399DAC946D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30877432D1026706D7E805DA /* WatcherCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4017F2ED6CFC7403D75E173E = {
+			isa = PBXGroup;
+			children = (
+				7B95E909348334896A68F812 /* Watcher */,
+				D810A485ED03241B4D419B1B /* WatcherWidgets */,
+				673BD4755D05AD7853C1F76E /* Shared */,
+				B97706CA828BCA0385813DBA /* Config */,
+				A1B2C3D4E5F60718293A4B5C /* Signing.xcconfig */,
+				4EAEDE5FE878F78E2978AA24 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4EAEDE5FE878F78E2978AA24 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				12DA86A78C49EA20E32684B2 /* Watcher.app */,
+				50AF03B971722F244F58D669 /* WatcherWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		36E8B5359309CC6273931BDB /* Watcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2A0DF3DBE4D58FED8A728E7E /* Build configuration list for PBXNativeTarget "Watcher" */;
+			buildPhases = (
+				47C462DDAED16DC0CF0B9CD7 /* Sources */,
+				D3C681D06BD2AA399DAC946D /* Frameworks */,
+				F78DF0CAC5E40C02D4E518CA /* Resources */,
+				B1C2D3E4F5A60718293A4B5D /* Copy CHANGELOG.md */,
+				E9DF469611A11F5125227C37 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6EAAC8D82F01B7210760474F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				673BD4755D05AD7853C1F76E /* Shared */,
+				7B95E909348334896A68F812 /* Watcher */,
+			);
+			name = Watcher;
+			packageProductDependencies = (
+				846A32C3BB81E3C29B621792 /* WatcherCore */,
+			);
+			productName = Watcher;
+			productReference = 12DA86A78C49EA20E32684B2 /* Watcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D58E72E310275DFF6C15C0C8 /* WatcherWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F893697B590481194F309FFE /* Build configuration list for PBXNativeTarget "WatcherWidgets" */;
+			buildPhases = (
+				CA0FA5F6B8A880627DF7FFE0 /* Sources */,
+				C59C0996DAEEE6F529A27976 /* Frameworks */,
+				297C79BFBDABE898736A3566 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				673BD4755D05AD7853C1F76E /* Shared */,
+				D810A485ED03241B4D419B1B /* WatcherWidgets */,
+			);
+			name = WatcherWidgets;
+			packageProductDependencies = (
+			);
+			productName = WatcherWidgets;
+			productReference = 50AF03B971722F244F58D669 /* WatcherWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4F7FD633DBDDE131CA3766E4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					36E8B5359309CC6273931BDB = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					D58E72E310275DFF6C15C0C8 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = A518F32CF21449273D7CEE9D /* Build configuration list for PBXProject "Watcher" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4017F2ED6CFC7403D75E173E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9136682575250DEF91799E27 /* XCLocalSwiftPackageReference "WatcherCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4EAEDE5FE878F78E2978AA24 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				36E8B5359309CC6273931BDB /* Watcher */,
+				D58E72E310275DFF6C15C0C8 /* WatcherWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		297C79BFBDABE898736A3566 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F78DF0CAC5E40C02D4E518CA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B1C2D3E4F5A60718293A4B5D /* Copy CHANGELOG.md */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/CHANGELOG.md",
+			);
+			name = "Copy CHANGELOG.md";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/CHANGELOG.md",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		47C462DDAED16DC0CF0B9CD7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0FA5F6B8A880627DF7FFE0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6EAAC8D82F01B7210760474F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D58E72E310275DFF6C15C0C8 /* WatcherWidgets */;
+			targetProxy = CBEE3772A077021721A278F6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4C6428DA8099F4EFBACEA67C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1B2C3D4E5F60718293A4B5C /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Watcher.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = "$(WATCHER_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Watcher-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Priv8Watcher;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WATCHER_BUNDLE_PREFIX).Watcher";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7D1AFCC4F14A3E3E04D42F8A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1B2C3D4E5F60718293A4B5C /* Signing.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/WatcherWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = "$(WATCHER_TEAM)";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/WatcherWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Priv8Watcher;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WATCHER_BUNDLE_PREFIX).Watcher.Widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		86D3748421599E3E9C8FE21D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9EF307590D273E34F98DFF7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A80270815FE85DF2FBDAA35A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1B2C3D4E5F60718293A4B5C /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Watcher.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = "$(WATCHER_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Watcher-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Priv8Watcher;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WATCHER_BUNDLE_PREFIX).Watcher";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DF9C1E2A8A3C0ED16BFE1684 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1B2C3D4E5F60718293A4B5C /* Signing.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/WatcherWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = "$(WATCHER_TEAM)";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/WatcherWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Priv8Watcher;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WATCHER_BUNDLE_PREFIX).Watcher.Widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2A0DF3DBE4D58FED8A728E7E /* Build configuration list for PBXNativeTarget "Watcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80270815FE85DF2FBDAA35A /* Debug */,
+				4C6428DA8099F4EFBACEA67C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A518F32CF21449273D7CEE9D /* Build configuration list for PBXProject "Watcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86D3748421599E3E9C8FE21D /* Debug */,
+				9EF307590D273E34F98DFF7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F893697B590481194F309FFE /* Build configuration list for PBXNativeTarget "WatcherWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF9C1E2A8A3C0ED16BFE1684 /* Debug */,
+				7D1AFCC4F14A3E3E04D42F8A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9136682575250DEF91799E27 /* XCLocalSwiftPackageReference "WatcherCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = WatcherCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		846A32C3BB81E3C29B621792 /* WatcherCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WatcherCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4F7FD633DBDDE131CA3766E4 /* Project object */;
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Watcher</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Private Watcher</string>
+		</dict>
+	</array>
+	<key>WatcherAppGroup</key>
+	<string>group.$(WATCHER_BUNDLE_PREFIX).Watcher</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>location</string>
+		<string>audio</string>
+	</array>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Watcher talks to your Priv8 dongle over Bluetooth to hear nearby WiFi and Bluetooth broadcasts.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Watcher records where each possible hit happened, so you can review your drive afterwards.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Watcher keeps recording where hits happen while a drive is running in the background.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+	</dict>
+</dict>
+</plist>
