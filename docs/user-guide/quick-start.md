@@ -5,7 +5,8 @@ Priv8Watcher is a free iPhone app that warns you about traffic cameras and polic
 - **Cameras** (Flock and other license-plate readers, red-light and speed cameras): about 20 seconds ahead, using
   only your iPhone's GPS.
 - **Police equipment** (with a Priv8 dongle): body cameras, in-car hubs and fleet routers, heard over WiFi and
-  Bluetooth. The dongle only listens. It never connects to, jams or imitates anything.
+  Bluetooth. The dongle never connects to, jams or imitates anything. Like any phone, it only sends ordinary
+  “who's there?” scan requests.
 
 > A warning means **possible**, not proof. Drive the same either way, and never touch the phone while driving.
 

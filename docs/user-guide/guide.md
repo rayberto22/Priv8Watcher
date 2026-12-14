@@ -41,7 +41,8 @@ Everything Priv8Watcher does, one section per feature. New to the app? Start wit
 - **Cameras** come from OpenStreetMap, largely mapped by [DeFlock](https://deflock.me) volunteers. Watcher warns
   about 20 seconds before one that faces your road.
 - **Police equipment** broadcasts WiFi and Bluetooth signals. The Priv8 dongle, a small receiver plugged in in
-  the car, hears them and tells the app. It only listens. It never connects to, jams or imitates anything.
+  the car, hears them and tells the app. It never connects to, jams or imitates anything. Like any phone, it only sends
+  ordinary “who's there?” scan requests.
 
 <a id="what-you-need"></a>
 ## 2. What you need

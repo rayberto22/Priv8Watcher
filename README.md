@@ -9,8 +9,8 @@ An iPhone app that warns you about police equipment and traffic cameras while yo
   cameras, using OpenStreetMap data (largely mapped by [DeFlock](https://deflock.me) volunteers). Needs only the
   iPhone's GPS.
 - **Police equipment (needs a Priv8 dongle):** a small Wi-Fi and Bluetooth receiver in the car listens for what police
-  gear broadcasts: Axon body cameras and in-car hubs, police video systems, fleet routers. It only listens. It never
-  connects to, jams or imitates anything.
+  gear broadcasts: Axon body cameras and in-car hubs, police video systems, fleet routers. It never connects to, jams
+  or imitates anything. Like any phone, it only sends ordinary “who's there?” scan requests.
 
 A warning means "possible", not proof. Drive the same either way, and never touch the phone while driving.
 
@@ -26,8 +26,8 @@ Settings → About → What's new.
 
 <sub>Screenshots from the Simulator's demo mode: the police car and camera are made up.</sub>
 
-**User guide:** [priv8apps.com](https://priv8apps.com) has the quick start and the full guide. The same text is in
-[docs/user-guide](docs/user-guide/quick-start.md).
+**User guide:** [Quick start](https://priv8apps.com/watcher) and [full guide](https://priv8apps.com/watcher/guide) on
+priv8apps.com. The same text is in [docs/user-guide](docs/user-guide/quick-start.md).
 
 ## What you need
 

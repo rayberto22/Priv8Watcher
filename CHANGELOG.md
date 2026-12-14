@@ -6,6 +6,13 @@ The app shows this file under Settings → About → What's new.
 
 ## [Unreleased]
 
+### Added
+- **User guide link** under Settings → About: the quick start and full guide on priv8apps.com.
+
+### Changed
+- Clearer dongle wording in the guide and README: it never connects to, jams or imitates anything, and like any
+  phone it sends ordinary “who's there?” scan requests.
+
 ## [1.0.0] - 2026-12-13
 
 First public release.

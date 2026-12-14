@@ -16,5 +16,7 @@ Notes for the page builder:
    these are not real sightings. Crop it if it looks busy.
 3. Link back to GitHub from both pages: https://github.com/rayberto22/Priv8Watcher.
 4. Keep the warning line on both pages: "A warning means possible, not proof. Never touch the phone while driving."
-5. Once the pages are live, tell the maintainer the addresses so the GitHub README and the app's About screen link
-   to them.
+5. Live since 2026-12-13: quick start https://priv8apps.com/watcher, full guide https://priv8apps.com/watcher/guide.
+   The GitHub README and the app's About screen link to them.
+6. The dongle line changed on 2026-12-13: it is not strictly listen-only. Like any phone, it sends ordinary
+   “who's there?” scan requests. Copy the new wording from `quick-start.md` and `guide.md`.

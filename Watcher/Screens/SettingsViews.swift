@@ -235,6 +235,7 @@ struct SettingsView: View {
                 }
                 NavigationLink("What's new") { WhatsNewView() }
                 Link(destination: AppInfo.website) { Label("priv8apps.com", systemImage: "safari") }
+                Link(destination: AppInfo.userGuide) { Label("User guide", systemImage: "book") }
                 if let source = AppInfo.sourceCode {
                     Link(destination: source) { Label("Source code (GPL-3.0)", systemImage: "chevron.left.forwardslash.chevron.right") }
                 }
@@ -495,6 +496,7 @@ enum AppInfo {
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
     static var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?" }
     static let website = URL(string: "https://priv8apps.com")!
+    static let userGuide = URL(string: "https://priv8apps.com/watcher/guide")!
     /// Set once the code is on GitHub.
     static let sourceCode: URL? = URL(string: "https://github.com/rayberto22/Priv8Watcher")
     static var changelog: String {
