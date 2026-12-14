@@ -22,6 +22,34 @@ public enum Geohash {
         return out
     }
 
+    /// The centre of a cell, or nil for a string that isn't a geohash.
+    public static func centre(of cell: String) -> (latitude: Double, longitude: Double)? {
+        var lat = (-90.0, 90.0), lon = (-180.0, 180.0)
+        var even = true
+        for c in cell {
+            guard let v = alphabet.firstIndex(of: c) else { return nil }
+            for b in (0..<5).reversed() {
+                let on = (v >> b) & 1 == 1
+                if even {
+                    let mid = (lon.0 + lon.1) / 2
+                    if on { lon.0 = mid } else { lon.1 = mid }
+                } else {
+                    let mid = (lat.0 + lat.1) / 2
+                    if on { lat.0 = mid } else { lat.1 = mid }
+                }
+                even.toggle()
+            }
+        }
+        return ((lat.0 + lat.1) / 2, (lon.0 + lon.1) / 2)
+    }
+
+    /// Whether two cells of the same size are the same cell or touch (sides or corners).
+    public static func touching(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        guard a.count == b.count, let c = centre(of: a) else { return false }
+        return neighbourhood(latitude: c.latitude, longitude: c.longitude, precision: a.count).contains(b)
+    }
+
     /// The cell for a point plus its 8 neighbours, so a lockout doesn't end at an arbitrary cell edge.
     public static func neighbourhood(latitude: Double, longitude: Double, precision: Int = 7) -> [String] {
         // Cell size at this precision: 35 bits → lat 17 bits, lon 18 bits for precision 7.

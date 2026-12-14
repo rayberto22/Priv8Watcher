@@ -499,7 +499,7 @@ struct LearnedRulesView: View {
         List {
             if model.learnedRules.isEmpty {
                 Section {
-                    Text("Nothing learned yet. Tap **Mark police** (or say “Hey Siri, Watcher mark police”) when you see a police car. After the drive Watcher looks at what it heard around your mark. The same car near 2 of your marks, or the same kind of gear near 3 marks on different days or in different places, becomes a rule here.")
+                    Text("Nothing learned yet. Tap **Mark police** (or say “Hey Siri, Watcher mark police”) when you see a police car. After the drive Watcher looks at what it heard around your mark. The same car near 2 of your marks, or the same kind of gear near 3 marks in different places, becomes a rule here.")
                         .font(.footnote)
                 }
             }

@@ -77,8 +77,8 @@ No dongle? On the Drive screen tap **Use without a dongle** (or Settings → Dri
   each mark to 1 minute after, leaving out what it hears on your other drives too (home routers, your own car).
   - Review shows what stood out around each mark. Tap **Watch for this car** to be warned when that same car is near.
   - The same device near 2 of your marks in different places: Watcher learns that car by itself.
-  - The same kind of gear (maker and network style, or a network-name pattern like `1234-5g`) near 3 marks on different
-    days or in different places, and rarely heard otherwise: Watcher makes a new rule.
+  - The same kind of gear (maker and network style, or a network-name pattern like `1234-5g`) near 3 marks in different
+    places (about 1 km apart or more), and rarely heard otherwise: Watcher makes a new rule.
   - Learned rules warn as "caution", turn themselves off if you label their hits "Not police", and are listed in
     Settings → Self-tuning, with **Share this rule** so good ones can be added for everyone.
   - With Apple Intelligence on the iPhone, each learned rule gets a plain-words explanation. The rules themselves come

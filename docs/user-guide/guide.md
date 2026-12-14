@@ -161,7 +161,8 @@ leaving out what it hears on every drive (your home router, your own car).
 
 - **That car:** the same device near 2 of your marks in different places. Watcher warns when that car is near.
   In Review you can also tap **Watch for this car**.
-- **That kind of gear:** the same maker and network style near 3 marks on different days or in different places.
+- **That kind of gear:** the same maker and network style near 3 marks in different places, about 1 km apart or more. Marks at one spot,
+  like a police station, don't count twice: the station's own WiFi is there every time.
   Watcher makes a new rule.
 - Learned rules warn as "caution" and turn themselves off if you answer "Not police" to their hits.
 - Settings → Self-tuning lists them. Turn one off, delete it, or tap **Share this rule** so it can be added for

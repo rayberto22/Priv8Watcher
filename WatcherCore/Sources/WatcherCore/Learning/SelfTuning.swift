@@ -9,7 +9,7 @@ import Foundation
 // 2. One device heard near two marks at different times is that car: Watcher learns its address (Level 1).
 //    The owner can also pick one by hand ("Watch for this device").
 // 3. One kind of device (same maker and network style, same network-name pattern, same Bluetooth maker code) near
-//    3 or more marks on different days or in different places, and rarely heard otherwise, becomes a rule
+//    3 or more marks in different places (cells that don't touch), and rarely heard otherwise, becomes a rule
 //    (Level 2). Learned rules start as "caution", and labels turn them down like any other rule.
 
 /// Something heard around a mark, ranked by how much it looks like a police vehicle that was passing.
@@ -332,6 +332,16 @@ public enum SelfTuning {
     }
 
     /// Every learned rule needs at least one mark you were sure of; a "Not sure" mark counts half.
+    /// Marks in at least two places that don't touch, about 1 km apart or more. A station, and the library or
+    /// school next to it, stays put however often it is marked; police cars don't.
+    static func inSeparatePlaces(_ fs: [MarkFinding]) -> Bool {
+        let cells = Array(Set(fs.compactMap(\.cell))).sorted()
+        for (i, a) in cells.enumerated() {
+            for b in cells[(i + 1)...] where !Geohash.touching(a, b) { return true }
+        }
+        return false
+    }
+
     static func enough(_ fs: [MarkFinding], weight needed: Double) -> Bool {
         fs.contains { $0.unsure != true } && fs.map(\.weight).reduce(0, +) >= needed
     }
@@ -350,21 +360,18 @@ public enum SelfTuning {
             let times = fs.map(\.time).sorted()
             guard let first = times.first, let last = times.last, last.timeIntervalSince(first) >= deviceMarksApart else { continue }
             // In two places: a router next to a spot you mark twice (a station) stays put; a car doesn't.
-            let cells = Set(fs.compactMap(\.cell))
-            guard cells.count >= 2 || fs.contains(where: { $0.cell == nil }) else { continue }
+            guard inSeparatePlaces(fs) || fs.contains(where: { $0.cell == nil }) else { continue }
             if let r = deviceRule(key: k, title: fs.compactMap { $0.words[k] }.first, marks: fs.count, at: now) { out.append(r) }
         }
 
-        // Level 2: one kind of device near 3+ marks, on different days or in different places, rare otherwise.
+        // Level 2: one kind of device near 3+ marks in different places, rare otherwise. Different days at one
+        // place isn't enough: marks at a station on three days would teach the brand of the building's WiFi.
         var byFeature: [String: [MarkFinding]] = [:]
         for f in memory.findings { for x in f.features { byFeature[x, default: []].append(f) } }
-        let cal = Calendar(identifier: .gregorian)
         var passing: [(feature: String, hits: Int, words: String?)] = []
         for (x, fs) in byFeature {
             guard enough(fs, weight: Double(marksForPattern)), !have.contains(x) else { continue }
-            let days = Set(fs.map { cal.startOfDay(for: $0.time) }).count
-            let cells = Set(fs.compactMap(\.cell)).count
-            guard days >= 2 || cells >= 2 else { continue }
+            guard inSeparatePlaces(fs) else { continue }
             let background = Double(memory.featureDrives[x] ?? 0)
             guard background <= max(1, Double(memory.drives) * maxBackgroundShare) else { continue }
             passing.append((x, fs.count, fs.compactMap { $0.words[x] }.first))

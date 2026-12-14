@@ -7,6 +7,9 @@ import Testing
     let key = SymmetricKey(size: .bits256)
     let t0 = Date(timeIntervalSince1970: 1_800_000_000)
     let here = GeoPoint(latitude: 44.0, longitude: -121.0)
+    /// Places well apart (tens of km), for marks of police cars around town.
+    let spread = [GeoPoint(latitude: 44.0, longitude: -121.0), GeoPoint(latitude: 44.1, longitude: -121.2),
+                  GeoPoint(latitude: 44.2, longitude: -121.4), GeoPoint(latitude: 44.3, longitude: -121.6)]
     let catalog = SignatureCatalog.bundled()
 
     func wifi(_ bssid: String, _ ssid: String, ch: Int, rssi: Int, at t: Date) -> Sighting {
@@ -77,13 +80,13 @@ import Testing
         #expect(SelfTuning.propose(memory: memory, existing: rules, catalog: catalog, at: t0).isEmpty)
     }
 
-    @Test func kindOfGearNearThreeMarksOnDifferentDaysBecomesAPatternRule() {
+    @Test func kindOfGearNearThreeMarksInDifferentPlacesBecomesAPatternRule() {
         var memory = SelfTuningMemory()
         let fleet = SelfTuning.fleetPrefixes(catalog).union(["00A0D5"])
-        // Three different cars of the same kind, three days.
+        // Three different cars of the same kind, three days, three places.
         for (i, mac) in ["00:A0:D5:00:00:01", "00:A0:D5:00:00:02", "00:A0:D5:00:00:03"].enumerated() {
             let t = t0.addingTimeInterval(Double(i) * 86_400)
-            let m = Mark(time: t, location: here)
+            let m = Mark(time: t, location: spread[i])
             let log = drive(markAt: t, police: mac)
             let r = SelfTuning.report(for: m, devices: log, memory: memory, fleetPrefixes: fleet, catalog: catalog, key: key)
             SelfTuning.record(drive: UUID(), marks: [m], reports: [r], devices: log, memory: &memory, key: key)
@@ -147,7 +150,7 @@ import Testing
         let fleet = SelfTuning.fleetPrefixes(catalog).union(["00A0D5"])
         for (i, mac) in ["00:A0:D5:00:00:01", "00:A0:D5:00:00:02", "00:A0:D5:00:00:03", "00:A0:D5:00:00:04"].enumerated() {
             let t = t0.addingTimeInterval(Double(i) * 86_400)
-            let m = Mark(time: t, location: here, unsure: i > 0)   // one sure, three not sure: 2.5
+            let m = Mark(time: t, location: spread[i], unsure: i > 0)   // one sure, three not sure: 2.5
             let log = drive(markAt: t, police: mac)
             let r = SelfTuning.report(for: m, devices: log, memory: memory, fleetPrefixes: fleet, catalog: catalog, key: key)
             SelfTuning.record(drive: UUID(), marks: [m], reports: [r], devices: log, memory: &memory, key: key)
@@ -181,12 +184,45 @@ import Testing
         #expect(r.candidates.first?.ssid == "U110")
     }
 
+    @Test func aStationMarkedOnThreeDaysTeachesNoPattern() {
+        // A station next to a library: the building's WiFi is near every mark there, on any day.
+        var memory = SelfTuningMemory()
+        let fleet = SelfTuning.fleetPrefixes(catalog).union(["00A0D5"])
+        for (i, mac) in ["00:A0:D5:00:00:01", "00:A0:D5:00:00:02", "00:A0:D5:00:00:03"].enumerated() {
+            let t = t0.addingTimeInterval(Double(i) * 86_400)
+            let m = Mark(time: t, location: here)
+            let log = drive(markAt: t, police: mac)
+            let r = SelfTuning.report(for: m, devices: log, memory: memory, fleetPrefixes: fleet, catalog: catalog, key: key)
+            SelfTuning.record(drive: UUID(), marks: [m], reports: [r], devices: log, memory: &memory, key: key)
+        }
+        #expect(!SelfTuning.propose(memory: memory, existing: [], catalog: catalog, at: t0).contains { $0.kind == .pattern })
+    }
+
+    @Test func marksInTouchingCellsAreOnePlace() {
+        // Just over one cell east: a different cell, but touching, so a spot on a cell edge still counts once.
+        let next = GeoPoint(latitude: 44.0, longitude: -121.0 + 0.011)
+        let a = Geohash.encode(latitude: here.latitude, longitude: here.longitude, precision: 6)
+        let b = Geohash.encode(latitude: next.latitude, longitude: next.longitude, precision: 6)
+        #expect(a != b)
+        #expect(Geohash.touching(a, b))
+        #expect(!Geohash.touching(a, Geohash.encode(latitude: 44.1, longitude: -121.2, precision: 6)))
+        var memory = SelfTuningMemory()
+        let fleet = SelfTuning.fleetPrefixes(catalog).union(["00A0D5"])
+        for (t, p) in [(t0, here), (t0.addingTimeInterval(86_400), next)] {
+            let m = Mark(time: t, location: p)
+            let log = drive(markAt: t)
+            let r = SelfTuning.report(for: m, devices: log, memory: memory, fleetPrefixes: fleet, catalog: catalog, key: key)
+            SelfTuning.record(drive: UUID(), marks: [m], reports: [r], devices: log, memory: &memory, key: key)
+        }
+        #expect(!SelfTuning.propose(memory: memory, existing: [], catalog: catalog, at: t0).contains { $0.kind == .device })
+    }
+
     @Test func refusedRulesStayRefused() {
         var memory = SelfTuningMemory()
         let fleet = SelfTuning.fleetPrefixes(catalog).union(["00A0D5"])
         for i in 0..<3 {
             let t = t0.addingTimeInterval(Double(i) * 86_400)
-            let m = Mark(time: t, location: here)
+            let m = Mark(time: t, location: spread[i])
             let log = drive(markAt: t, police: "00:A0:D5:00:00:0\(i)")
             let r = SelfTuning.report(for: m, devices: log, memory: memory, fleetPrefixes: fleet, catalog: catalog, key: key)
             SelfTuning.record(drive: UUID(), marks: [m], reports: [r], devices: log, memory: &memory, key: key)

@@ -6,6 +6,11 @@ The app shows this file under Settings → About → What's new.
 
 ## [Unreleased]
 
+### Fixed
+- **Self-tuning:** marks at one spot, like a police station, no longer teach the brand of the building's WiFi.
+  Learning "that kind of gear" now needs 3 marks in different places about 1 km apart or more, not just different
+  days, and two marks in touching map squares count as one place.
+
 ### Added
 - **User guide link** under Settings → About: the quick start and full guide on priv8apps.com.
 
